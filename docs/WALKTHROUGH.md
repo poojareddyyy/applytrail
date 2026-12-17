@@ -49,11 +49,4 @@ Design decisions worth knowing:
 - `utils/dates.js`: deadline maths and labels, covered by tests.
 - Accessibility: labelled inputs, `role="dialog"`, Escape closes the modal, visible focus styles, `aria-label`s on the funnel bar and board columns, reduced-motion support.
 
-## 4. Questions you may be asked
 
-- **Why Zod and not only Mongoose validation?** Zod rejects bad input early with clear field messages and strips unknown fields. Mongoose still enforces the rules as a second layer.
-- **How do you stop one user reading another's data?** Every query includes `user: req.user.id`; there is an integration test for it.
-- **Why a `services` layer?** Controllers handle HTTP; services hold the rules and database access. That makes the logic testable and reusable.
-- **Why is `computeStats` a pure function?** It takes data and "today" as arguments, so tests give exact results without a database or clock.
-- **What happens when a token expires?** `jwt.verify` throws, the error handler returns 401, the client's `request()` calls the unauthorized handler, and the user is signed out.
-- **What would you improve next?** Drag and drop, httpOnly cookies, pagination, email reminders.

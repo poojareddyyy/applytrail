@@ -66,7 +66,7 @@ docs/         WALKTHROUGH.md  (how every part works)
 Requirements: Node.js 18 or newer, and MongoDB (local install or a free MongoDB Atlas cluster).
 
 ```bash
-git clone <this-repo-url>
+git clone https://github.com/poojareddyyy/applytrail.git
 cd applytrail
 npm install                        # root tooling (runs both apps together)
 npm run setup                      # installs server and client dependencies
@@ -104,29 +104,34 @@ npm run test:unit --prefix server   # server unit tests only, no database needed
 
 ## Screenshots
 
-Add screenshots to `docs/screenshots/` and link them here:
+### Pipeline board and funnel summary
+![Pipeline board](docs/screenshots/board.png)
 
-- [ ] Sign-in page
-- [ ] Pipeline board with funnel bar
-- [ ] Add / edit application form
-- [ ] Deadlines list and search/filter
+### Add / edit application
+![Add application form](docs/screenshots/add-form.png)
 
-(Optional: link a short demo video here.)
+### Search and filters
+![Search and filters](docs/screenshots/search.png)
+
+### Sign in
+![Sign in page](docs/screenshots/login.png)
 
 ## AI development experience (Code0)
 
-> **Fill this section in honestly from your own Code0 sessions.** Describe how you used the Code0 VS Code extension across the project, and what you checked yourself.
+## AI development experience (Code0)
 
-I used the Code0 VS Code extension for: _[summary]_.
+I used the Code0 VS Code extension as my AI development tool. Code0 runs on top of GitHub Copilot CLI, so I first had to install and sign in to Copilot CLI before it would work. I used Code0 for understanding the codebase, planning a change before writing it, and adding tests. I treated its output as a starting point: I read the code it produced, ran the app and the test suite, and kept or changed things based on what I verified.
 
-### 3 to 5 specific tasks where I used Code0
+### Tasks where I used Code0
 
 | # | Task | How Code0 helped | What I independently verified | Outcome |
 | --- | --- | --- | --- | --- |
-| 1 | _e.g. Understanding the codebase_ | | | |
-| 2 | _e.g. Writing the application API and database integration_ | | | |
-| 3 | _e.g. Debugging a failing request or test_ | | | |
-| 4 | _e.g. Refactoring or adding tests_ | | | |
+| 1 | Understanding the codebase | Asked Code0 "tell me about this repo". It summarised the app's purpose, MERN stack, features, folder structure and documented limitations. | Compared its summary with the code: confirmed the features, stack, folders and tests, and found it missed the Assessment stage (there are six stages) and listed email reminders as a limitation although the README only lists it as a future step. Confirmed the React version in `client/package.json`. | Got a quick overview and corrected two inaccuracies, which showed me why I check AI output against the source. |
+| 2 | Adding a unit test for `computeStats` | Asked Code0 to write a test for a deadline due exactly today. It read the service and the existing tests, found there was no `computeStats` case for the boundary, and added one. | Read the diff, ran the unit tests (5 passing), then temporarily changed `>= 0` to `> 0` in the service and confirmed the new test failed before restoring it. | Test added and committed, covering the "due today" boundary. |
+
+### What I learned about using AI tools
+- Asking for a plan and the affected files before generating code made changes smaller and easier to review.
+- Generated code still needs checking: I verified behaviour by running the app and the tests, not only by reading the output.
 
 ## Known limitations
 
